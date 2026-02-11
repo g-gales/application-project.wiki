@@ -1,7 +1,7 @@
 # Welcome to the StudentPowerup | Project Wiki
 
 ### Navigation
-[Features & Pages](Features-and-Pages) | [Technology Stack](Technology-Stack) | [Architecture & Data Structure](Architecture-and-Data-Structure)
+[Features & Pages](Features-and-Pages) | [Technology Stack](Technology & Tools) | [Architecture & Data Structure](Architecture-and-Data-Structure)
 
 ---
 
