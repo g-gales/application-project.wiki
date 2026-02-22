@@ -48,9 +48,7 @@ The **Flashcard** model stores individual study cards tied to a specific course.
 
 Each flashcard exists as its **own document** rather than being embedded in an array. This structure improves query performance, scalability, and supports adaptive learning features such as spaced repetition and difficulty tracking.
 
----
-
-### Document Structure
+### Fields
 
 | Field | Type | Description |
 |------|------|-------------|
@@ -63,6 +61,34 @@ Each flashcard exists as its **own document** rather than being embedded in an a
 | `successRate` | Number | Percentage of correct responses |
 | `createdAt` | Date | Timestamp of flashcard creation |
 | `updatedAt` | Date | Timestamp of last modification |
+
+---
+
+## 4. Assignment Model (`assignments` collection)
+Individual tasks mapped as events in the Calendar component.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `userId` | ObjectId | Reference to the owner. |
+| `courseId` | ObjectId | Reference to the associated course. |
+| `title` | String | Descriptive name of the assignment. |
+| `dueDate` | Date | Maps to the `start` property in FullCalendar. |
+| `status` | String | Workflow state (e.g., `Pending`, `Completed`). |
+
+---
+
+## 5. Meeting Model (`meetings` collection)
+Time-bound events used to populate the calendar grid.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `userId` | ObjectId | Reference to the owner. |
+| `courseId` | ObjectId | Reference to the associated course. |
+| `title` | String | Event name (e.g., `Lecture`, `Lab`). |
+| `startTime` | Date | ISO string representing event start. |
+| `endTime` | Date | ISO string representing event end. |
+| `isRecurring` | Boolean | Determines if event repeats weekly. |
+| `daysOfWeek` | Array | Integer array for recurrence (e.g., `[1, 3]` = Mon/Wed). |
 
 ---
 
